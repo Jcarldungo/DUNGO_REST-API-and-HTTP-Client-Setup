@@ -1,0 +1,124 @@
+/* --- 1. GLOBAL RESET & TYPOGRAPHY --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: #0f172a; /* Slate 900 */
+  color: #f8fafc;
+  font-family: 'Inter', sans-serif;
+  padding: 40px;
+}
+
+/* --- 2. HEADER --- */
+.header { margin-bottom: 40px; }
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin: 0;
+}
+
+.highlight { color: #38bdf8; } /* Sky Blue */
+
+.header p {
+  color: #94a3b8;
+  margin-top: 8px;
+  font-size: 1.1rem;
+}
+
+/* --- 3. GRID LAYOUT --- */
+.grid-layout {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr; /* 2/3 for Users, 1/3 for Posts */
+  gap: 30px;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .grid-layout { grid-template-columns: 1fr; }
+}
+
+/* --- 4. CARDS --- */
+.card {
+  background-color: #1e293b; /* Slate 800 */
+  border: 1px solid #334155;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+.card-header {
+  padding: 20px 25px;
+  border-bottom: 1px solid #334155;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1e293b;
+}
+
+h2 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+
+.badge {
+  background: #0ea5e9;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.badge.orange { background: #f97316; }
+
+/* --- 5. TABLES --- */
+.table-wrapper { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th {
+  text-align: left;
+  padding: 16px 24px;
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  background-color: #1a2436;
+}
+
+td {
+  padding: 18px 24px;
+  border-bottom: 1px solid #334155;
+  vertical-align: middle;
+}
+
+tr:hover { background-color: #263346; }
+
+/* --- 6. CELL STYLES & AVATAR --- */
+.w-short { width: 60px; }
+.w-avatar { width: 70px; }
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px; /* Slightly rounded square */
+  background-color: #334155;
+  border: 1px solid #475569;
+}
+
+.id-cell { color: #64748b; font-family: monospace; font-size: 1rem; }
+.primary-text { font-weight: 600; color: #fff; font-size: 1rem; }
+.sub-text { color: #cbd5e1; font-weight: 500; }
+.email-text { color: #94a3b8; font-size: 0.85rem; margin-top: 2px; }
+.number-text { color: #a5b4fc; font-variant-numeric: tabular-nums; }
+.link { color: #38bdf8; text-decoration: none; font-weight: 500; }
+.link:hover { text-decoration: underline; }
+
+/* --- 7. POST STYLES --- */
+.post-title { color: #e2e8f0; font-weight: 600; margin-bottom: 4px; }
+.post-body { color: #94a3b8; font-size: 0.85rem; line-height: 1.4; }

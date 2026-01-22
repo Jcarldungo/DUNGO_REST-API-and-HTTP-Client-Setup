@@ -1,0 +1,76 @@
+<div class="dashboard-container">
+
+  <header class="header">
+    <h1><span class="highlight">Angular</span> HTTP Client</h1>
+    <p>Midterm Lab Activity 5 • Final Build</p>
+  </header>
+
+  <div class="grid-layout">
+
+    <div class="card">
+      <div class="card-header">
+        <h2>User Directory</h2>
+        <span class="badge">{{ httpusers.length }} Users</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th class="w-short">ID</th>
+              <th class="w-avatar">Profile</th>
+              <th>Name</th>
+              <th>Contact</th>
+              <th>Website</th>
+              <th>Phone</th> </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of httpusers">
+              <td class="id-cell">#{{ user.id }}</td>
+
+              <td>
+                <img [src]="user.avatar" class="user-avatar" alt="Avatar">
+              </td>
+
+              <td class="primary-text">{{ user.name }}</td>
+              <td>
+                <div class="sub-text">{{ user.username }}</div>
+                <div class="email-text">{{ user.email }}</div>
+              </td>
+              <td><a href="#" class="link">{{ user.website }}</a></td>
+              <td class="number-text">{{ user.phone }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Recent Posts</h2>
+        <span class="badge orange">Top 5</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th class="w-short">User</th>
+              <th>Title / Preview</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let post of httpposts">
+              <td class="id-cell user-id">User {{ post.userId }}</td>
+              <td>
+                <div class="post-title">{{ post.title }}</div>
+                <div class="post-body">{{ post.body.slice(0, 60) }}...</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
